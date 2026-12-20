@@ -68,6 +68,12 @@ python -m wikipedia_mcp
 }
 ```
 
+Each push to `main` publishes only `sha-<short>`, using the first seven characters of the commit SHA.
+Git tag `v1.2.3` must match the Python version and a successful `main` publish for the same commit.
+The release verifies the full OCI revision and promotes that digest to `1.2.3`, `1.2`, `1`, and `latest`.
+Major-zero releases omit the major alias. PyPI publishing follows the verified promotion.
+Prereleases get only their exact version tag, without the leading `v`.
+
 ### Using pip installation
 ```json
 {
