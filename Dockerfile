@@ -1,4 +1,4 @@
-FROM python:3.12-slim AS base
+FROM python:3.13-slim AS base
 
 FROM base AS build
 
@@ -23,8 +23,7 @@ FROM base
 
 WORKDIR /app
 
-COPY --from=build /root/.local /root/.local
-COPY --from=build --chown=app:app /app/.venv /app/.venv
+COPY --from=build /app/.venv /app/.venv
 
 ENV PATH="/app/.venv/bin:$PATH"
 
