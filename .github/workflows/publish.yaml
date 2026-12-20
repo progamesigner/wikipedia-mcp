@@ -43,9 +43,11 @@ jobs:
       with:
         images: ghcr.io/${{ github.repository }}
         labels: |
-          org.opencontainers.image.authors=${{ github.repository_owner }}
+          org.opencontainers.image.authors=Yang Sheng Han <progamesigner@gmail.com>
+          org.opencontainers.image.description=MCP server for searching Wikipedia and fetching article content.
+          org.opencontainers.image.url=https://github.com/${{ github.repository }}
+          org.opencontainers.image.vendor=progamesigner
           org.opencontainers.image.version=${{ steps.version.outputs.version }}
-          org.opencontainers.image.vendor=${{ github.repository_owner }}
         flavor: latest=false
         tags: type=sha
     - id: build
