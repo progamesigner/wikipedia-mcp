@@ -68,6 +68,10 @@ python -m wikipedia_mcp
 }
 ```
 
+Each push to `main` publishes only `sha-<short>`, using the first seven characters of the commit SHA.
+Git tag `v1.2.3` publishes image tag `1.2.3`. Only the highest stable version updates `latest`.
+Prereleases get only their exact version tag, without the leading `v`.
+
 ### Using pip installation
 ```json
 {

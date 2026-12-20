@@ -1,23 +1,30 @@
 name: Release
 
 on:
-  push:
-    tags:
-    - v*
-  workflow_dispatch:
+  workflow_call:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   release:
+    if: github.event_name == 'push' && !github.event.deleted && github.ref_type == 'tag'
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - name: Create release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN}}
-        run: |
-          gh release create "${{ github.ref_name }}" --notes-from-tag --title "${{ github.ref_name }}"
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+    - name: Verify the pushed ref and select image tags
+      id: version
+      run: python3 .github/image_tags.py >> "$GITHUB_OUTPUT"
+    - name: Publish GitHub Release
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PRERELEASE: ${{ steps.version.outputs.prerelease }}
+        LATEST: ${{ steps.version.outputs.latest }}
+      run: |
+        flags=("--prerelease=$PRERELEASE" "--latest=$LATEST")
+        if draft=$(gh release view "$GITHUB_REF_NAME" --json isDraft -q .isDraft); then
+          if [[ "$draft" == false ]]; then exit 0; fi
+          gh release edit "$GITHUB_REF_NAME" --draft=false "${flags[@]}"
+        else
+          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes "${flags[@]}"
+        fi
