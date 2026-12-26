@@ -36,7 +36,9 @@ async def search(
 
     :raises httpx.HTTPStatusError: If the request fails or returns an error status.
     """
-    async with AsyncClient(follow_redirects=True, headers={'User-Agent': USER_AGENT}) as client:
+    async with AsyncClient(
+        follow_redirects=True, headers={'User-Agent': USER_AGENT}
+    ) as client:
         response = await client.get(
             BASE_URL_TEMPLATE.format(language=language),
             params={
@@ -79,7 +81,9 @@ async def fetch(
     :raises KeyError: If the 'parse' or 'text' keys are not present in the response.
     :raises httpx.HTTPStatusError: If the request fails or returns an error status.
     """
-    async with AsyncClient(follow_redirects=True, headers={'User-Agent': USER_AGENT}) as client:
+    async with AsyncClient(
+        follow_redirects=True, headers={'User-Agent': USER_AGENT}
+    ) as client:
         response = await client.get(
             BASE_URL_TEMPLATE.format(language=language),
             params={

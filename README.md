@@ -96,3 +96,21 @@ Docker build:
 ```bash
 docker build -t wikipedia-mcp .
 ```
+
+## Offline ZIM search index
+
+Build or incrementally update a SQLite FTS5 index from a complete ZIM archive:
+
+```bash
+uv run scripts/zim_to_fts5.py wikipedia.zim wikipedia.db
+```
+
+The script requires Python 3.13+ and SQLite 3.43+ with FTS5. Its PEP 723 metadata
+installs `libzim` separately from the MCP server's runtime dependencies. Each run
+inserts new articles, updates changed titles or bodies, and removes articles absent
+from the archive. `--max-articles N` limits a sample run and disables deletion.
+
+The index uses `contentless_delete=1`. Databases created by the older script without
+this option must be rebuilt from the full ZIM into a new database. Search rowids
+with `SELECT rowid FROM articles_fts WHERE articles_fts MATCH 'query'` and join
+`articles.id` to retrieve paths and titles; article bodies are not stored.
